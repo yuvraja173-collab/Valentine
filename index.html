@@ -23,34 +23,48 @@
       border-radius: 25px;
       box-shadow: 0 15px 40px rgba(0,0,0,0.25);
       z-index: 2;
+      position: relative;
     }
 
     h1 {
-      font-size: 2.6em;
-      margin-bottom: 30px;
+      font-size: 2.5em;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
     }
 
     button {
-      background: #ff4d6d;
       border: none;
-      padding: 15px 45px;
-      font-size: 1.3em;
+      padding: 15px 35px;
+      font-size: 1.2em;
       border-radius: 50px;
       cursor: pointer;
       color: white;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s;
     }
 
-    button:hover {
+    #yesBtn {
+      background: #ff4d6d;
+    }
+
+    #yesBtn:hover {
       transform: scale(1.1);
       box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    #noBtn {
+      background: #999;
+      position: absolute;
     }
 
     /* Floating hearts */
     .heart {
       position: absolute;
       bottom: -20px;
-      font-size: 24px;
       animation: floatUp 6s linear infinite;
       opacity: 0.8;
     }
@@ -71,28 +85,35 @@
 
   <div class="box" id="mainBox">
     <h1>Khushi Singh,<br>will you be my Valentine? 💖</h1>
-    <button onclick="yesClicked()">YES 💘</button>
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClicked()">YES 💘</button>
+      <button id="noBtn" onmouseover="moveNo()">NO 🙄</button>
+    </div>
   </div>
 
   <script>
-    // Floating hearts generator
+    // Floating hearts
     function createHeart() {
       const heart = document.createElement("div");
       heart.className = "heart";
       heart.innerHTML = "💖";
       heart.style.left = Math.random() * 100 + "vw";
-      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
       heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
       document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 7000);
+      setTimeout(() => heart.remove(), 7000);
     }
-
     setInterval(createHeart, 300);
 
-    // YES button click
+    // NO button runs away
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // YES clicked
     function yesClicked() {
       document.body.innerHTML = `
         <div style="
@@ -109,14 +130,13 @@
         ">
           <h1>
             YAYYYY Khushi 💕🥰<br><br>
-            You just made my heart the happiest 💖<br>
+            You just made my heart melt 💖<br>
             I can’t wait to make endless memories with you ✨<br><br>
             Happy Valentine’s Day, my love ❤️<br><br>
             — Yuvraj ❤️
           </h1>
         </div>
       `;
-
       setInterval(createHeart, 250);
     }
   </script>

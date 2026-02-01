@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 40px 50px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.6em;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 15px 45px;
+      font-size: 1.3em;
+      border-radius: 50px;
+      cursor: pointer;
+      color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="mainBox">
+    <h1>Khushi Singh,<br>will you be my Valentine? 💖</h1>
+    <button onclick="yesClicked()">YES 💘</button>
+  </div>
+
+  <script>
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // YES button click
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          width:100vw;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          text-align:center;
+          background: linear-gradient(135deg, #ff758c, #ff7eb3);
+          font-family: Arial;
+          color:white;
+          padding:30px;
+        ">
+          <h1>
+            YAYYYY Khushi 💕🥰<br><br>
+            You just made my heart the happiest 💖<br>
+            I can’t wait to make endless memories with you ✨<br><br>
+            Happy Valentine’s Day, my love ❤️<br><br>
+            — Yuvraj ❤️
+          </h1>
+        </div>
+      `;
+
+      setInterval(createHeart, 250);
+    }
+  </script>
+
+</body>
+</html>
